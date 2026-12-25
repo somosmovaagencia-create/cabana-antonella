@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Painel de reservas — Cabana Antonella</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=14">
+</head>
+<body>
+  <aside class="lateral">
+    <p class="marca">Cabana Antonella<span>Painel de reservas</span></p>
+    <nav aria-label="Áreas do painel">
+      <button type="button" data-tela="inicio">Início</button>
+      <button type="button" data-tela="calendario">Calendário</button>
+      <button type="button" data-tela="reservas">Reservas</button>
+      <button type="button" data-tela="precos">Preços e regras</button>
+    </nav>
+    <div class="rodape"><a href="index.html">Ver o site</a><button type="button" id="restaurar">Restaurar exemplo</button><button type="button" id="sair">Sair</button></div>
+  </aside>
+
+  <main>
+    <p class="demo">Demonstração com reservas inventadas. O que você mudar fica salvo só neste navegador.</p>
+    <header class="barra">
+      <h1 id="titulo"></h1>
+      <div class="acoes">
+        <button type="button" class="botao claro" id="bloquear">Bloquear datas</button>
+        <button type="button" class="botao" id="nova">Nova reserva</button>
+      </div>
+    </header>
+
+    <section data-painel="inicio">
+      <ul class="lembretes" id="lembretes" aria-label="Lembretes" hidden></ul>
+      <div class="numeros" id="numeros"></div>
+      <div class="colunas">
+        <div class="caixa"><h2>Aguardando confirmação</h2><ul class="lista" id="pendentes"></ul></div>
+        <div class="caixa"><h2>Próximas chegadas e saídas</h2><ul class="lista" id="agenda"></ul></div>
+      </div>
+    </section>
+
+    <section data-painel="calendario">
+      <div class="caixa">
+        <div class="cal-topo">
+          <div class="segmento" id="cal-espaco"></div>
+          <div class="cal-mes"><button type="button" id="mes-antes" aria-label="Mês anterior">‹</button><strong id="mes-nome"></strong><button type="button" id="mes-depois" aria-label="Próximo mês">›</button></div>
+        </div>
+        <div class="semana" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+        <div class="dias" id="dias"></div>
+        <p class="legenda"><span class="st confirmada">Confirmada</span><span class="st pendente">Pendente</span><span class="st bloqueio">Bloqueado</span><span class="st outro">Ocupado pelo outro espaço</span></p>
+      </div>
+    </section>
+
+    <section data-painel="reservas">
+      <div class="filtros">
+        <input type="search" id="busca" placeholder="Buscar por nome ou telefone" aria-label="Buscar">
+        <div class="segmento" id="filtro"></div>
+      </div>
+      <div class="caixa"><ul class="lista" id="todas"></ul></div>
+    </section>
+
+    <section data-painel="precos">
+      <form id="form-regras" class="regras" novalidate>
+        <fieldset class="caixa"><legend>Diárias da cabana</legend>
+          <label>Segunda a quinta (R$)<input type="number" name="semana" min="0" step="1"></label>
+          <label>Sexta a domingo e feriados (R$)<input type="number" name="fimDeSemana" min="0" step="1"></label>
+          <label>Desconto da 2ª diária em diante (%)<input type="number" name="descontoAposPrimeira" min="0" max="100"></label>
+          <label>Desconto no Pix (%)<input type="number" name="descontoPix" min="0" max="100"></label>
+        </fieldset>
+        <fieldset class="caixa"><legend>Regras de reserva</legend>
+          <label>Mínimo de noites<input type="number" name="minimoNoites" min="1" max="30"></label>
+          <label>Pedido pendente segura a data por (horas)<input type="number" name="horasPendente" min="1" max="168"></label>
+          <label class="chave"><input type="checkbox" name="sitioBloqueiaCabana">Sítio alugado bloqueia a cabana, e o contrário</label>
+        </fieldset>
+        <fieldset class="caixa larga"><legend>Datas especiais</legend>
+          <ul class="lista" id="especiais"></ul>
+          <div class="novo-especial">
+            <label>Nome<input type="text" name="eNome" placeholder="Ex.: São João"></label>
+            <label>De<input type="date" name="eDe"></label>
+            <label>Até<input type="date" name="eAte"></label>
+            <label>Mínimo de noites<input type="number" name="eMinimo" min="1" value="2"></label>
+            <button type="button" class="botao claro" id="add-especial">Adicionar</button>
+          </div>
+        </fieldset>
+        <div class="salvar"><button class="botao" type="submit">Salvar preços e regras</button></div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="ficha" aria-labelledby="ficha-titulo">
+    <form id="form-reserva" novalidate>
+      <header><h2 id="ficha-titulo"></h2><button type="button" class="fechar" aria-label="Fechar">×</button></header>
+      <div class="campos">
+        <label>Espaço<select name="espaco"><option value="cabana">Cabana Nascer do Sol</option><option value="sitio">Sítio Antonella</option></select></label>
+        <label class="so-reserva">Situação<select name="status"><option value="pendente">Pendente</option><option value="confirmada">Confirmada</option><option value="cancelada">Cancelada</option></select></label>
+        <label>Chegada<input type="date" name="chegada" required></label>
+        <label>Saída<input type="date" name="saida" required></label>
+        <label class="so-reserva">Nome do cliente<input type="text" name="nome" autocomplete="off"></label>
+        <label class="so-reserva">WhatsApp<input type="tel" name="telefone" autocomplete="off" placeholder="(73) 90000-0000"></label>
+        <label class="so-reserva">Valor combinado (R$)<input type="number" name="valor" min="0" step="0.01"></label>
+        <label class="so-reserva">Já recebido (R$)<input type="number" name="pago" min="0" step="0.01"></label>
+        <label class="inteiro">Observações<textarea name="obs" rows="2"></textarea></label>
+      </div>
+      <details class="hospede so-reserva"><summary>Dados do hóspede <span id="faltam"></span></summary>
+        <div class="campos">
+          <label class="chave inteiro"><input type="checkbox" name="estrangeiro">Estrangeiro (usa passaporte)</label>
+          <label>CPF ou passaporte<input type="text" name="documento" autocomplete="off" ></label>
+          <label>Data de nascimento<input type="date" name="nascimento" autocomplete="off" ></label>
+          <label>Nacionalidade<input type="text" name="nacionalidade" autocomplete="off" ></label>
+          <label>Sexo<select name="sexo"><option value="">Escolher</option><option>Feminino</option><option>Masculino</option><option>Outro</option></select></label>
+          <label>E-mail<input type="email" name="email" autocomplete="off" ></label>
+          <label>CEP<input type="text" name="cep" autocomplete="off" ></label>
+          <label>Rua / logradouro<input type="text" name="logradouro" autocomplete="off" ></label>
+          <label>Número<input type="text" name="numero" autocomplete="off" ></label>
+          <label>Complemento<input type="text" name="complemento" autocomplete="off" ></label>
+          <label>Bairro<input type="text" name="bairro" autocomplete="off" ></label>
+          <label>Cidade<input type="text" name="cidade" autocomplete="off" ></label>
+          <label>Estado<input type="text" name="uf" autocomplete="off" maxlength="2" placeholder="BA"></label>
+          <label>Motivo da viagem<select name="motivo"><option value="">Escolher</option><option>Lazer</option><option>Negócios</option><option>Outros</option></select></label>
+          <label>Meio de transporte<select name="transporte"><option value="">Escolher</option><option>Carro</option><option>Moto</option><option>Ônibus</option><option>Avião</option><option>Outro</option></select></label>
+          <label>Vem de onde<input type="text" name="origem" autocomplete="off" ></label>
+          <label>Próximo destino<input type="text" name="destino" autocomplete="off" ></label>
+          <label>Placa do veículo<input type="text" name="placa" autocomplete="off" ></label>
+          <label>Menores de 18 na reserva<input type="number" name="menores" autocomplete="off" min="0"></label>
+        </div>
+      </details>
+      <p class="dica" id="dica"></p>
+      <p class="alerta" id="alerta"></p>
+      <p class="nota-fiscal" id="nota-estado"></p>
+      <p class="erro" role="alert"></p>
+      <footer>
+        <button type="button" class="botao perigo" id="excluir">Excluir</button>
+        <button type="button" class="botao claro so-reserva" id="emitir">Emitir NF</button>
+        <a class="botao claro so-reserva" id="chamar" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <button type="submit" class="botao">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="conta" aria-labelledby="conta-titulo">
+    <form novalidate>
+      <header><h2 id="conta-titulo"></h2><button type="button" class="fechar" aria-label="Fechar">×</button></header>
+      <p class="quem-e"></p>
+      <div class="corpo"></div>
+      <p class="erro" role="alert"></p>
+      <footer></footer>
+    </form>
+  </dialog>
+
+  <dialog id="entrada" aria-labelledby="entrada-titulo">
+    <div class="entrada-foto" aria-hidden="true">
+      <p>Cabana Antonella<span>Wenceslau Guimarães · BA</span></p>
+    </div>
+    <form id="form-login">
+      <p class="rotulo">Área restrita</p>
+      <h2 id="entrada-titulo">Painel de reservas</h2>
+      <p class="intro">Entre para ver os pedidos e o calendário.</p>
+      <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+      <label>Senha<span class="campo-senha"><input type="password" name="senha" autocomplete="current-password" required><button type="button" id="ver-senha" aria-pressed="false">Mostrar</button></span></label>
+      <p class="erro" role="alert"></p>
+      <button type="submit" class="botao">Entrar</button>
+      <a href="index.html">Voltar para o site</a>
+    </form>
+  </dialog>
+
+  <p class="aviso" role="status" id="aviso"></p>
+
+  <script src="conteudo.js?v=14"></script>
+  <script src="reservas.js?v=14"></script>
+  <script src="gestao.js?v=14"></script>
+  <script src="banco.js?v=14"></script>
+  <script src="conta.js?v=14"></script>
+  <script src="admin.js?v=14"></script>
+</body>
+</html>

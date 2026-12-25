@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cabana Antonella — Nascer do Sol, Wenceslau Guimarães (BA)</title>
+  <meta name="description" content="Cabana para casal, com jacuzzi no deck e vista para o vale. Consulte as datas e reserve pelo WhatsApp.">
+  <meta property="og:title" content="Cabana Antonella — Nascer do Sol">
+  <meta property="og:description" content="Acorde com o sol nascendo na sua varanda.">
+  <meta property="og:image" content="fotos/capa.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css?v=14">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#inicio">Cabana Antonella<span>Wenceslau Guimarães · BA</span></a>
+    <nav aria-label="Seções">
+      <a href="#cabana">A cabana</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#sitio">O sítio</a>
+      <a href="#chegar">Como chegar</a>
+    </nav>
+    <a class="botao botao-pequeno" href="#reservar">Fazer minha reserva</a>
+  </header>
+
+  <main>
+    <section class="capa" id="inicio">
+      <div class="capa-fotos">
+        <figure data-foto="cab-chegada.jpg" data-alt="Cabana iluminada à noite"></figure>
+        <figure class="principal" data-foto="capa.jpg" data-alt="Pôr do sol visto do deck com jacuzzi"></figure>
+        <figure data-foto="cab-deck.jpg" data-alt="Jacuzzi no deck com vista para o vale"></figure>
+      </div>
+      <div class="capa-texto">
+        <p class="rotulo">Cabana Nascer do Sol · Bahia</p>
+        <h1>Acorde com o sol nascendo <em>na sua varanda</em></h1>
+        <p class="sub">Uma cabana no alto, para dois, com jacuzzi no deck e o vale inteiro pela frente.</p>
+      </div>
+    </section>
+
+    <section class="pedido" id="reservar" aria-label="Consultar datas">
+      <form id="form-reserva" novalidate>
+        <div class="etapa">
+          <label>Reserva<select name="espaco"></select></label>
+          <div class="campo"><span id="r-chegada">Chegada</span><button type="button" class="data" data-ponta="chegada" aria-describedby="r-chegada">Escolher</button></div>
+          <div class="campo"><span id="r-saida">Saída</span><button type="button" class="data" data-ponta="saida" aria-describedby="r-saida">Escolher</button></div>
+          <input type="hidden" name="chegada"><input type="hidden" name="saida">
+          <label>Hóspedes<select name="hospedes"></select></label>
+          <div class="calendario" hidden></div>
+          <button class="botao buscar" type="submit">Ver disponibilidade</button>
+        </div>
+        <p class="erro" role="alert"></p>
+      </form>
+      <p class="nota">A data só fica reservada depois da nossa confirmação.</p>
+    </section>
+
+    <section class="bloco" id="cabana" aria-labelledby="t-cabana">
+      <header class="cabecalho">
+        <div><p class="rotulo">Acomodação</p><h2 id="t-cabana">A cabana</h2></div>
+        <p>Madeira, telhado em duas águas até o chão e um deck só de vocês.</p>
+      </header>
+      <div class="cartao">
+        <div class="carrossel">
+          <div class="trilho">
+            <figure data-foto="galeria-1.jpg" data-alt="Cabana e deck ao entardecer"></figure>
+            <figure data-foto="cab-dentro.jpg" data-alt="Interior da cabana"></figure>
+            <figure data-foto="cab-jacuzzi.jpg" data-alt="Jacuzzi iluminada à noite"></figure>
+            <figure data-foto="cab-mesa.jpg" data-alt="Café com vista para a mata"></figure>
+            <figure data-foto="galeria-6.jpg" data-alt="Cabana entre as árvores"></figure>
+          </div>
+          <button type="button" class="seta anterior" aria-label="Foto anterior">‹</button>
+          <button type="button" class="seta proxima" aria-label="Próxima foto">›</button>
+          <div class="pontos"></div>
+        </div>
+        <div class="cartao-texto">
+          <h3>Cabana Nascer do Sol</h3>
+          <p>Para acordar com a neblina no vale e terminar o dia dentro da água morna, debaixo da lua.</p>
+          <div id="ficha"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco claro" id="experiencias" aria-labelledby="t-exp">
+      <header class="cabecalho">
+        <div><p class="rotulo">Experiências</p><h2 id="t-exp">O que se vive aqui</h2></div>
+        <div class="abas" role="tablist" aria-label="Experiências"></div>
+      </header>
+      <div class="paineis">
+        <article data-aba="Jacuzzi">
+          <figure data-foto="galeria-8.jpg" data-alt="Jacuzzi iluminada"></figure>
+          <figure data-foto="galeria-7.jpg" data-alt="Petiscos na borda da jacuzzi"></figure>
+          <div><h3>Jacuzzi no deck</h3><p>Água borbulhando, um balde de gelo ao lado e o sol descendo atrás dos morros. É o lugar onde o celular fica esquecido.</p></div>
+        </article>
+        <article data-aba="Amanhecer">
+          <figure data-foto="cab-amanhecer.jpg" data-alt="Sol nascendo sobre a neblina"></figure>
+          <figure data-foto="galeria-5.jpg" data-alt="Mesa no deck com vista"></figure>
+          <div><h3>O amanhecer</h3><p>A neblina cobre o vale e o sol aparece por cima dela. Acorde cedo uma vez, mesmo que volte para a cama depois.</p></div>
+        </article>
+        <article data-aba="À mesa">
+          <figure data-foto="galeria-2.jpg" data-alt="Drinques na borda da água"></figure>
+          <figure data-foto="galeria-3.jpg" data-alt="Mesa posta junto aos pés de cacau"></figure>
+          <div><h3>Sem pressa à mesa</h3><p>Traga o que vocês gostam de comer e beber, use a cozinha da cabana e ponham a mesa com a mata como paisagem.</p></div>
+        </article>
+        <article data-aba="Noite">
+          <figure data-foto="cab-noite.jpg" data-alt="Cabana e varal de luzes à noite"></figure>
+          <figure data-foto="galeria-4.jpg" data-alt="Cadeiras sob o varal de luzes"></figure>
+          <div><h3>Noite de luzinhas</h3><p>O caminho de pedras aceso, as cadeiras no gramado e o silêncio do interior.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloco" id="galeria" aria-labelledby="t-galeria">
+      <header class="cabecalho">
+        <div><p class="rotulo">Fotos</p><h2 id="t-galeria">Antes de chegar</h2></div>
+        <p>Toque para ampliar. Há mais no <a data-instagram>Instagram</a>.</p>
+      </header>
+      <div class="mosaico" id="mosaico"></div>
+    </section>
+
+    <section class="sitio" id="sitio" aria-labelledby="t-sitio">
+      <div>
+        <p class="rotulo">O sítio · até 20 pessoas</p>
+        <h2 id="t-sitio">Para juntar todo mundo</h2>
+        <p>Aniversário, fim de semana em família, confraternização: o sítio recebe grupos, com piscina, churrasqueira e muito verde.</p>
+        <div id="ficha-sitio"></div>
+      </div>
+      <div class="sitio-fotos">
+        <figure data-foto="sitio-piscina.jpg" data-alt="Piscina do sítio"></figure>
+        <figure data-foto="sitio-caminho.jpg" data-alt="Caminho iluminado no jardim"></figure>
+        <figure data-foto="sitio-lago.jpg" data-alt="Lago com peixes"></figure>
+      </div>
+    </section>
+
+    <section class="bloco" id="depoimentos" aria-labelledby="t-depo">
+      <header class="cabecalho"><div><p class="rotulo">Hóspedes</p><h2 id="t-depo">Quem já dormiu aqui</h2></div></header>
+      <div class="falas" id="falas"></div>
+    </section>
+
+    <section class="bloco duvidas" id="duvidas" aria-labelledby="t-duvidas">
+      <header class="cabecalho"><div><p class="rotulo">Dúvidas</p><h2 id="t-duvidas">Antes de reservar</h2></div></header>
+      <div id="faq"></div>
+    </section>
+
+    <section class="chegar" id="chegar" aria-labelledby="t-chegar">
+      <p class="rotulo">Localização</p>
+      <h2 id="t-chegar">Como chegar</h2>
+      <p id="endereco"></p>
+      <p><a class="botao botao-contorno" id="link-mapa" target="_blank" rel="noopener">Abrir no mapa</a></p>
+    </section>
+
+    <section class="fim">
+      <h2>O próximo nascer do sol pode ser o seu</h2>
+      <a class="botao" href="#reservar">Consultar datas</a>
+    </section>
+  </main>
+
+  <footer>
+    <p class="marca">Cabana Antonella<span>Wenceslau Guimarães · BA</span></p>
+    <p><a data-whatsapp target="_blank" rel="noopener"></a> <a data-instagram target="_blank" rel="noopener">Instagram</a></p>
+  </footer>
+
+  <aside class="atendimento">
+    <div class="balao" hidden>
+      <button type="button" class="fechar" aria-label="Fechar">×</button>
+      <strong>Fale com a gente</strong>
+      <p>Quer ajuda com datas ou valores? Chame no WhatsApp.</p>
+      <a data-zap target="_blank" rel="noopener">Abrir conversa →</a>
+    </div>
+    <a class="bolha" data-zap target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.9a8 8 0 0 1-11.9 7L4 20l1.1-3.9A8 8 0 1 1 20 11.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.2c.3-.4.8-.3 1 .1l.7 1.6-.6.8c.7 1.4 1.8 2.4 3.2 3l.7-.8 1.6.8c.3.2.3.7 0 1.1-.6.7-1.500.9-2.500.6-2.400-.7-4.400-2.700-5-4.900-.2-.9.200-1.700.9-2.300Z" fill="currentColor"/></svg>
+    </a>
+  </aside>
+
+  <div class="barra-celular">
+    <a class="botao" href="#reservar">Consultar datas</a>
+    <a class="botao botao-contorno" data-zap target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <dialog id="ampliada" aria-label="Foto ampliada">
+    <img alt="">
+    <form method="dialog"><button class="botao botao-pequeno">Fechar</button></form>
+  </dialog>
+
+  <script src="conteudo.js?v=14"></script>
+  <script src="reservas.js?v=14"></script>
+  <script src="gestao.js?v=14"></script>
+  <script src="banco.js?v=14"></script>
+  <script src="calendario.js?v=14"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>
