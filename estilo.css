@@ -131,6 +131,9 @@ details p { margin-top: 10px; color: var(--suave); }
 .chegar { padding: var(--respiro) var(--margem); text-align: center; background: var(--areia); }
 .chegar h2 { margin-bottom: 16px; }
 .chegar p:not(.rotulo) { max-width: 56ch; margin: 0 auto 22px; }
+.rotas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.rotas .botao { min-width: 170px; justify-content: center; text-align: center; }
+.chegar p.rotas-aviso { margin: 16px auto 0; font-size: .85rem; opacity: .75; }
 .fim { text-align: center; padding: var(--respiro) var(--margem); background: var(--mata); color: var(--areia); }
 .fim h2 { max-width: 20ch; margin: 0 auto 30px; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 30px var(--margem); background: var(--mata); color: var(--areia); border-top: 1px solid rgba(241,234,223,.16); }

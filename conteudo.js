@@ -19,7 +19,8 @@ window.SITIO = {
   /* versão de apresentação: aceita ?versao= no site e ?demo no painel. Colocar false ao lançar. */
   previa: true,
   instagram: 'https://www.instagram.com/sitioantonella.cabanascerdosol/',
-  mapa: '',                           // link do Google Maps
+  destino: '-13.6112479,-39.5509389', // latitude,longitude usada no Maps e no Waze
+  destinoExato: false,                // false = o ponto é o povoado; troque o destino pela entrada do sítio e mude para true
   comoChegar: 'Povoado Alto do Paulo Bispo, na divisa entre a ponte de Teolândia e Wenceslau Guimarães (BA). A entrada é por estrada de chão, sentido Cocão.',
 
   cabana: {

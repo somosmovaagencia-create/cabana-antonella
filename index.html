@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css?v=14">
+  <link rel="stylesheet" href="estilo.css?v=15">
 </head>
 <body>
   <header class="topo">
@@ -148,7 +148,11 @@
       <p class="rotulo">Localização</p>
       <h2 id="t-chegar">Como chegar</h2>
       <p id="endereco"></p>
-      <p><a class="botao botao-contorno" id="link-mapa" target="_blank" rel="noopener">Abrir no mapa</a></p>
+      <div class="rotas" id="rotas">
+        <a class="botao botao-contorno" id="link-maps" target="_blank" rel="noopener">Google Maps</a>
+        <a class="botao botao-contorno" id="link-waze" target="_blank" rel="noopener">Waze</a>
+      </div>
+      <p class="rotas-aviso" id="rotas-aviso" hidden>O mapa leva até o povoado. De lá, siga pela estrada de chão, sentido Cocão, e peça a localização exata na reserva.</p>
     </section>
 
     <section class="fim">
@@ -184,11 +188,11 @@
     <form method="dialog"><button class="botao botao-pequeno">Fechar</button></form>
   </dialog>
 
-  <script src="conteudo.js?v=14"></script>
-  <script src="reservas.js?v=14"></script>
-  <script src="gestao.js?v=14"></script>
-  <script src="banco.js?v=14"></script>
-  <script src="calendario.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="conteudo.js?v=15"></script>
+  <script src="reservas.js?v=15"></script>
+  <script src="gestao.js?v=15"></script>
+  <script src="banco.js?v=15"></script>
+  <script src="calendario.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

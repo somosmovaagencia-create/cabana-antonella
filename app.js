@@ -125,9 +125,12 @@
   $$('[data-whatsapp]').forEach((a) => { a.textContent = `WhatsApp ${S.whatsappExibido}`; });
   $$('[data-instagram]').forEach((a) => { a.href = S.instagram; a.target = '_blank'; a.rel = 'noopener'; });
   $('#endereco').textContent = S.comoChegar;
-  if (S.mapa) $('#link-mapa').href = S.mapa;
-  else if (S.rascunho) $('#link-mapa').replaceWith(el('span', 'preencher', 'A preencher: link do Google Maps'));
-  else $('#link-mapa').remove();
+  if (S.destino) {
+    const ponto = encodeURIComponent(S.destino);
+    $('#link-maps').href = `https://www.google.com/maps/dir/?api=1&destination=${ponto}`;
+    $('#link-waze').href = `https://waze.com/ul?ll=${ponto}&navigate=yes`;
+    $('#rotas-aviso').hidden = S.destinoExato;
+  } else $('#rotas').remove();
 
   /* Pedido de reserva */
   Object.entries(espacos).forEach(([chave, e]) => form.espaco.add(new Option(e.nome, chave)));
